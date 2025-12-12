@@ -1,0 +1,616 @@
+/* ===================================
+   Variables y Reset
+   =================================== */
+:root {
+    --color-rosa: #FA96AA;
+    --color-azul: #3c5c7D;
+    --color-blanco: #FFFFFF;
+    --color-gris-claro: #F8F9FA;
+    --color-gris: #6C757D;
+    --color-exito: #28A745;
+    --color-error: #DC3545;
+    --color-advertencia: #FFC107;
+    --border-radius: 6px;
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --sombra-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-blanco);
+    color: var(--color-azul);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===================================
+   Container y Layout
+   =================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===================================
+   Header
+   =================================== */
+.header {
+    background: linear-gradient(135deg, var(--color-azul) 0%, #2a4458 100%);
+    color: var(--color-blanco);
+    padding: 40px 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+/* ===================================
+   Secciones
+   =================================== */
+section {
+    background: var(--color-blanco);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--sombra);
+}
+
+section h2 {
+    color: var(--color-azul);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ===================================
+   Instrucciones
+   =================================== */
+.instrucciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.instruccion-card {
+    background: var(--color-gris-claro);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    border-left: 4px solid var(--color-rosa);
+    transition: var(--transition);
+}
+
+.instruccion-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-hover);
+}
+
+.paso-numero {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: var(--color-rosa);
+    color: var(--color-blanco);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.instruccion-card h3 {
+    color: var(--color-azul);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.instruccion-card p {
+    color: var(--color-gris);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ===================================
+   Formulario
+   =================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--color-azul);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.label-icon {
+    font-size: 1.3rem;
+    margin-right: 8px;
+}
+
+.label-text {
+    flex: 1;
+}
+
+/* Input de Archivos Personalizado */
+.file-input-wrapper {
+    position: relative;
+}
+
+.file-input-wrapper input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.file-input-label {
+    display: flex;
+    align-items: center;
+    background: var(--color-blanco);
+    border: 2px dashed var(--color-rosa);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-input-label:hover {
+    background: #fff5f7;
+    border-color: var(--color-azul);
+}
+
+.file-input-button {
+    background: var(--color-rosa);
+    color: var(--color-blanco);
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    margin-right: 15px;
+    white-space: nowrap;
+}
+
+.file-input-text {
+    color: var(--color-gris);
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.help-text {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-gris);
+    font-size: 0.85rem;
+}
+
+.download-link {
+    color: var(--color-rosa);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.download-link:hover {
+    text-decoration: underline;
+}
+
+/* Radio Buttons Personalizados */
+.radio-group {
+    display: grid;
+    gap: 15px;
+}
+
+.radio-card {
+    display: block;
+    background: var(--color-blanco);
+    border: 2px solid #E9ECEF;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.radio-card:hover {
+    border-color: var(--color-rosa);
+    background: #fff5f7;
+}
+
+.radio-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-card input[type="radio"]:checked + .radio-content {
+    border-left: 4px solid var(--color-rosa);
+}
+
+.radio-card input[type="radio"]:checked ~ .radio-content {
+    background: #fff5f7;
+}
+
+.radio-content {
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+    transition: var(--transition);
+}
+
+.radio-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+.radio-text strong {
+    display: block;
+    color: var(--color-azul);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.radio-text small {
+    display: block;
+    color: var(--color-gris);
+    font-size: 0.9rem;
+}
+
+/* Botones */
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-rosa) 0%, #ff7a93 100%);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--sombra);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-icon {
+    font-size: 1.3rem;
+    margin-right: 10px;
+}
+
+/* ===================================
+   Sección de Progreso
+   =================================== */
+.progress-section {
+    background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+}
+
+.progress-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.progress-bar-wrapper {
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--color-azul);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: #E9ECEF;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-rosa) 0%, var(--color-azul) 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-blanco);
+    font-weight: 600;
+}
+
+.url-actual {
+    background: var(--color-gris-claro);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    border-left: 4px solid var(--color-rosa);
+}
+
+.url-actual strong {
+    color: var(--color-azul);
+    margin-right: 10px;
+}
+
+.url-actual span {
+    color: var(--color-gris);
+    word-break: break-all;
+}
+
+/* Estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--color-blanco);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--color-gris);
+}
+
+.stat-card.stat-total {
+    border-top-color: var(--color-azul);
+}
+
+.stat-card.stat-success {
+    border-top-color: var(--color-exito);
+}
+
+.stat-card.stat-error {
+    border-top-color: var(--color-error);
+}
+
+.stat-card.stat-pending {
+    border-top-color: var(--color-advertencia);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-azul);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--color-gris);
+    font-weight: 500;
+}
+
+/* Mensajes */
+.mensajes-container {
+    background: var(--color-blanco);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.mensajes-container h3 {
+    color: var(--color-azul);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.mensajes-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #E9ECEF;
+    border-radius: var(--border-radius);
+    padding: 15px;
+}
+
+.mensaje-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--color-gris);
+    font-size: 0.9rem;
+}
+
+.mensaje-item.success {
+    background: #d4edda;
+    border-left-color: var(--color-exito);
+    color: #155724;
+}
+
+.mensaje-item.error {
+    background: #f8d7da;
+    border-left-color: var(--color-error);
+    color: #721c24;
+}
+
+.mensaje-item.info {
+    background: #d1ecf1;
+    border-left-color: #17a2b8;
+    color: #0c5460;
+}
+
+/* Botón de Descarga */
+.download-section {
+    text-align: center;
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-azul);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--sombra);
+}
+
+.btn-download:hover {
+    background: #2a4458;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* ===================================
+   Sección de Ayuda
+   =================================== */
+.ayuda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.ayuda-card {
+    background: var(--color-gris-claro);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border-top: 4px solid var(--color-rosa);
+}
+
+.ayuda-card h3 {
+    color: var(--color-azul);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.ayuda-card p {
+    color: var(--color-gris);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--color-gris);
+    font-size: 0.9rem;
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .instrucciones-grid,
+    .ayuda-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   Animaciones
+   =================================== */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar personalizada */
+.mensajes-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.mensajes-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: var(--border-radius);
+}
+
+.mensajes-list::-webkit-scrollbar-thumb {
+    background: var(--color-rosa);
+    border-radius: var(--border-radius);
+}
+
+.mensajes-list::-webkit-scrollbar-thumb:hover {
+    background: var(--color-azul);
+}

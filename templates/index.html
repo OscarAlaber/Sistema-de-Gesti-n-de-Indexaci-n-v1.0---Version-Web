@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Indexación - Google Search Console</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='../static/css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../static/css/styles.css">
+
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <div class="header-content">
+                <h1>Sistema de Gestión de Indexación</h1>
+                <p class="subtitle">Google Search Console - Gestión Masiva de URLs (maximo 200url/día)</p>
+            </div>
+        </header>
+
+        
+        <main class="main-content">
+
+            <section class="instrucciones-section">
+                <h2>Instrucciones de Uso</h2>
+                <div class="instrucciones-grid">
+                    <div class="instruccion-card">
+                        <div class="paso-numero">1</div>
+                        <h3>Credenciales de Google</h3>
+                        <p>Sube tu archivo JSON de credenciales de servicio obtenido desde Google Cloud Console</p>
+                    </div>
+                    <div class="instruccion-card">
+                        <div class="paso-numero">2</div>
+                        <h3>Archivo Excel</h3>
+                        <p>Sube un Excel con pestañas por dominio. Columna A: URLs a procesar | Columna B: URLs no válidas</p>
+                    </div>
+                    <div class="instruccion-card">
+                        <div class="paso-numero">3</div>
+                        <h3>Seleccionar Acción</h3>
+                        <p>Elige si deseas indexar, eliminar o solo revisar las URLs de tus dominios</p>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="formulario-section">
+                <h2>Configuración del Proceso</h2>
+                
+                <form id="uploadForm" enctype="multipart/form-data">
+                   
+                    <div class="form-grid">
+                       
+                        <div class="form-group">
+                            <label for="credenciales">
+                                <span class="label-icon">🔐</span>
+                                <span class="label-text">Archivo de Credenciales (.json)</span>
+                            </label>
+                            <div class="file-input-wrapper">
+                                <input type="file" 
+                                       id="credenciales" 
+                                       name="credenciales" 
+                                       accept=".json" 
+                                       required>
+                                <label for="credenciales" class="file-input-label">
+                                    <span class="file-input-button">Seleccionar archivo</span>
+                                    <span class="file-input-text" id="credenciales-text">Ningún archivo seleccionado</span>
+                                </label>
+                            </div>
+                            <small class="help-text">Archivo JSON de cuenta de servicio de Google Cloud</small>
+                        </div>
+
+                       
+                        <div class="form-group">
+                            <label for="excel">
+                                <span class="label-icon">📊</span>
+                                <span class="label-text">Archivo Excel con URLs (.xlsx)</span>
+                            </label>
+                            <div class="file-input-wrapper">
+                                <input type="file" 
+                                       id="excel" 
+                                       name="excel" 
+                                       accept=".xlsx,.xls" 
+                                       required>
+                                <label for="excel" class="file-input-label">
+                                    <span class="file-input-button">Seleccionar archivo</span>
+                                    <span class="file-input-text" id="excel-text">Ningún archivo seleccionado</span>
+                                </label>
+                            </div>
+                            <small class="help-text">
+                                Excel con pestañas por dominio 
+                                <a href="/plantilla-excel" class="download-link">Descargar plantilla</a>
+                            </small>
+                        </div>
+                    </div>
+
+                   
+                    <div class="form-group">
+                        <label>
+                            <span class="label-text">Acción a Realizar</span>
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="accion" value="indexar" checked>
+                                <div class="radio-content">
+                                   
+                                    <div class="radio-text">
+                                        <strong>Indexar URLs</strong>
+                                        <small>Solicitar indexación de URLs en Google (Columna A)</small>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-card">
+                                <input type="radio" name="accion" value="eliminar">
+                                <div class="radio-content">
+                                    
+                                    <div class="radio-text">
+                                        <strong>Eliminar URLs</strong>
+                                        <small>Retirar URLs del índice de Google (Columna A)</small>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-card">
+                                <input type="radio" name="accion" value="revisar">
+                                <div class="radio-content">
+                                    
+                                    <div class="radio-text">
+                                        <strong>Revisar URLs</strong>
+                                        <small>Solo validar formato sin enviar a Google</small>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn-primary">
+                            <span class="btn-icon"></span>
+                            <span class="btn-text">Iniciar</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Sección de Progreso -->
+            <section id="progressSection" class="progress-section" style="display: none;">
+                <h2>📊 Estado del Procesamiento</h2>
+                
+                <div class="progress-container">
+                    <!-- Barra de progreso -->
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-info">
+                            <span id="progressText">Procesando...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- URL Actual -->
+                    <div class="url-actual">
+                        <strong>URL Actual:</strong>
+                        <span id="urlActual">-</span>
+                    </div>
+
+                    <!-- Estadísticas -->
+                    <div class="stats-grid">
+                        <div class="stat-card stat-total">
+                            <div class="stat-number" id="statTotal">0</div>
+                            <div class="stat-label">Total URLs</div>
+                        </div>
+                        <div class="stat-card stat-success">
+                            <div class="stat-number" id="statExitosas">0</div>
+                            <div class="stat-label">Exitosas</div>
+                        </div>
+                        <div class="stat-card stat-error">
+                            <div class="stat-number" id="statFallidas">0</div>
+                            <div class="stat-label">Fallidas</div>
+                        </div>
+                        <div class="stat-card stat-pending">
+                            <div class="stat-number" id="statPendientes">0</div>
+                            <div class="stat-label">Pendientes</div>
+                        </div>
+                    </div>
+
+                    <!-- Mensajes del Sistema -->
+                    <div class="mensajes-container">
+                        <h3> Registro de Actividad</h3>
+                        <div id="mensajesList" class="mensajes-list"></div>
+                    </div>
+
+                    <!-- Botón de Descarga (oculto inicialmente) -->
+                    <div id="downloadSection" class="download-section" style="display: none;">
+                        <button id="downloadBtn" class="btn-download">
+                            <
+                            <span class="btn-text">Descargar Reporte Excel</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Ayuda -->
+            <section class="ayuda-section">
+                <h2> Ayuda y Soporte</h2>
+                <div class="ayuda-grid">
+                    <div class="ayuda-card">
+                        <h3>🔧 Configuración Inicial</h3>
+                        <p>Asegúrate de tener configuradas las credenciales de Google Cloud y haber agregado la cuenta de servicio como propietario en Search Console.</p>
+                    </div>
+                    <div class="ayuda-card">
+                        <h3>📊 Formato del Excel</h3>
+                        <p>Cada pestaña del Excel representa un dominio. Columna A: URLs a procesar, Columna B: URLs no válidas o de referencia.</p>
+                    </div>
+                    <div class="ayuda-card">
+                        <h3>⚡ Límites de la API</h3>
+                        <p>Google permite hasta 200 URLs por día por defecto. El sistema respeta automáticamente estos límites.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Gestión de Indexación v1.0 | Diciembre 2025 | By <a href="www.oscaralaberilla.com">Óscar Alaber</a> </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='../js/main.js') }}"></script>
+</body>
+</html>

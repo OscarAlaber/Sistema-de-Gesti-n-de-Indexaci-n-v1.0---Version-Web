@@ -1,0 +1,493 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║     MANUAL DE USUARIO - SISTEMA DE GESTIÓN DE INDEXACIÓN WEB         ║
+║                   Google Search Console v1.0                             ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════
+  ÍNDICE
+═══════════════════════════════════════════════════════════════════════════
+
+1. Introducción
+2. Requisitos del Sistema
+3. Instalación y Configuración
+4. Preparación de Archivos
+5. Uso de la Aplicación
+6. Formato del Excel
+7. Interpretación de Resultados
+8. Solución de Problemas
+9. Preguntas Frecuentes
+10. Soporte Técnico
+
+
+═══════════════════════════════════════════════════════════════════════════
+  1️⃣  INTRODUCCIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+Este sistema proporciona una interfaz web intuitiva para gestionar la 
+indexación masiva de URLs en Google Search Console sin necesidad de 
+programar.
+
+✅ CARACTERÍSTICAS PRINCIPALES:
+
+  • Interfaz web moderna y fácil de usar
+  • No requiere conocimientos de programación
+  • Procesamiento de múltiples dominios simultáneamente
+  • Seguimiento en tiempo real del progreso
+  • Reportes detallados en Excel
+  • Organización por pestañas (un dominio por pestaña)
+  • Tres modos de operación: Indexar, Eliminar, Revisar
+
+
+═══════════════════════════════════════════════════════════════════════════
+   REQUISITOS DEL SISTEMA
+═══════════════════════════════════════════════════════════════════════════
+
+HARDWARE:
+  • Procesador: 1 GHz o superior
+  • RAM: 2 GB mínimo (4 GB recomendado)
+  • Espacio en disco: 500 MB libres
+  • Conexión a Internet estable
+
+SOFTWARE:
+  • Sistema Operativo: Windows 10/11, macOS 10.14+, o Linux
+  • Python 3.8 o superior
+  • Navegador web moderno (Chrome, Firefox, Edge, Safari)
+
+CUENTAS REQUERIDAS:
+  • Cuenta de Google Cloud (gratuita)
+  • Acceso a Google Search Console
+  • Sitios web verificados en Search Console
+
+
+═══════════════════════════════════════════════════════════════════════════
+   INSTALACIÓN Y CONFIGURACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 1: VERIFICAR PYTHON                                               │
+└────────────────────────────────────────────────────────────────────────┘
+
+Windows:
+  1. Abre CMD (Símbolo del sistema)
+  2. Escribe: python --version
+  3. Si aparece un error, descarga Python desde:
+     https://www.python.org/downloads/
+  4. Durante la instalación, marca: "Add Python to PATH"
+
+macOS/Linux:
+  1. Abre Terminal
+  2. Escribe: python3 --version
+  3. Si no está instalado:
+     • macOS: brew install python3
+     • Ubuntu: sudo apt-get install python3 python3-pip
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 2: CONFIGURAR GOOGLE CLOUD                                        │
+└────────────────────────────────────────────────────────────────────────┘
+
+A. Crear Proyecto:
+   1. Ve a: https://console.cloud.google.com/
+   2. Clic en el selector de proyectos (arriba izquierda)
+   3. "Nuevo Proyecto" → Dale un nombre → "Crear"
+
+B. Habilitar API:
+   1. Menú → "APIs y servicios" → "Biblioteca"
+   2. Busca: "Indexing API"
+   3. Clic en el resultado → "Habilitar"
+
+C. Crear Cuenta de Servicio:
+   1. "APIs y servicios" → "Credenciales"
+   2. "Crear credenciales" → "Cuenta de servicio"
+   3. Nombre: "indexacion-web"
+   4. Rol: "Propietario"
+   5. "Crear y continuar" → "Listo"
+
+D. Descargar Credenciales:
+   1. Clic en la cuenta de servicio recién creada
+   2. Pestaña "Claves" → "Agregar clave" → "Crear nueva clave"
+   3. Tipo: JSON → "Crear"
+   4. Se descarga automáticamente
+   5. Guarda este archivo (lo necesitarás en la aplicación)
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 3: CONFIGURAR SEARCH CONSOLE                                      │
+└────────────────────────────────────────────────────────────────────────┘
+
+⚠️ CRÍTICO: Sin este paso, la aplicación NO funcionará
+
+1. Abre el archivo JSON de credenciales con un editor de texto
+2. Copia el valor de "client_email" (ejemplo: xxx@xxx.iam.gserviceaccount.com)
+3. Ve a: https://search.google.com/search-console
+4. Selecciona tu sitio web
+5. Configuración (⚙️) → "Usuarios y permisos"
+6. "Agregar usuario"
+7. Pega el email copiado
+8. Permiso: "Propietario"
+9. "Agregar"
+10. ESPERA 5-10 minutos para que se propaguen los cambios
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 4: INICIAR LA APLICACIÓN                                          │
+└────────────────────────────────────────────────────────────────────────┘
+
+Windows:
+  1. Haz doble clic en: iniciar_aplicacion.bat
+  2. Espera a que se instalen las dependencias (primera vez)
+  3. Se abrirá automáticamente en tu navegador
+
+macOS/Linux:
+  1. Abre Terminal
+  2. Navega a la carpeta: cd /ruta/a/la/carpeta
+  3. Ejecuta: ./iniciar_aplicacion.sh
+  4. Abre tu navegador en: http://localhost:5000
+
+
+═══════════════════════════════════════════════════════════════════════════
+  4️⃣  PREPARACIÓN DE ARCHIVOS
+═══════════════════════════════════════════════════════════════════════════
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ A. ARCHIVO DE CREDENCIALES (.json)                                     │
+└────────────────────────────────────────────────────────────────────────┘
+
+• Ya lo descargaste de Google Cloud
+• NO lo modifiques
+• NO lo compartas (contiene acceso a tu cuenta)
+• Guárdalo en un lugar seguro
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ B. ARCHIVO EXCEL (.xlsx)                                               │
+└────────────────────────────────────────────────────────────────────────┘
+
+ESTRUCTURA OBLIGATORIA:
+
+📊 PESTAÑA 1: ejemplo.com
+┌────────────────────────────────┬────────────────────────────────┐
+│  COLUMNA A (URLs a procesar)   │  COLUMNA B (URLs no válidas)   │
+├────────────────────────────────┼────────────────────────────────┤
+│ https://ejemplo.com/pagina-1   │ https://ejemplo.com/404        │
+│ https://ejemplo.com/pagina-2   │ https://ejemplo.com/error      │
+│ https://ejemplo.com/articulo   │ https://ejemplo.com/duplicado  │
+└────────────────────────────────┴────────────────────────────────┘
+
+📊 PESTAÑA 2: mitienda.com
+┌────────────────────────────────┬────────────────────────────────┐
+│  COLUMNA A (URLs a procesar)   │  COLUMNA B (URLs no válidas)   │
+├────────────────────────────────┼────────────────────────────────┤
+│ https://mitienda.com/producto-1│ https://mitienda.com/agotado   │
+│ https://mitienda.com/producto-2│ https://mitienda.com/antiguo   │
+└────────────────────────────────┴────────────────────────────────┘
+
+⚠️ REGLAS IMPORTANTES:
+
+✅ Una pestaña = Un dominio
+✅ Columna A = URLs que se procesarán (indexar/eliminar)
+✅ Columna B = URLs de referencia (NO se procesan, solo para revisar)
+✅ Sin encabezados (no pongas títulos en la fila 1)
+✅ URLs completas (incluyendo https://)
+✅ Todas las URLs de una pestaña deben ser del mismo dominio
+
+💡 CONSEJO: Descarga la plantilla de ejemplo desde la aplicación
+
+
+═══════════════════════════════════════════════════════════════════════════
+  5️⃣  USO DE LA APLICACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 1: SUBIR ARCHIVOS                                                 │
+└────────────────────────────────────────────────────────────────────────┘
+
+1. Abre la aplicación en tu navegador (http://localhost:5000)
+
+2. Clic en "Seleccionar archivo" en "Archivo de Credenciales"
+   → Selecciona tu archivo .json de Google Cloud
+
+3. Clic en "Seleccionar archivo" en "Archivo Excel con URLs"
+   → Selecciona tu archivo .xlsx preparado
+
+4. Verás confirmación de los archivos seleccionados
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 2: SELECCIONAR ACCIÓN                                             │
+└────────────────────────────────────────────────────────────────────────┘
+
+Elige una de estas opciones:
+
+✅ INDEXAR URLs:
+   • Solicita a Google indexar las URLs de la Columna A
+   • Útil para: Contenido nuevo, páginas actualizadas
+   • Tiempo: ~0.1 segundos por URL
+
+🗑️ ELIMINAR URLs:
+   • Solicita a Google retirar las URLs de la Columna A
+   • Útil para: Páginas obsoletas, contenido eliminado
+   • Tiempo: ~0.1 segundos por URL
+
+🔍 REVISAR URLs:
+   • Solo valida el formato de las URLs
+   • NO envía nada a Google
+   • Útil para: Verificar antes de procesar
+   • Tiempo: Instantáneo
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 3: PROCESAR                                                       │
+└────────────────────────────────────────────────────────────────────────┘
+
+1. Clic en "Iniciar Procesamiento"
+
+2. La pantalla mostrará:
+   • Barra de progreso
+   • URL que se está procesando actualmente
+   • Estadísticas en tiempo real:
+     - Total de URLs
+     - Exitosas (✅)
+     - Fallidas (❌)
+     - Pendientes
+   • Registro de actividad con cada acción
+
+3. NO CIERRES EL NAVEGADOR durante el proceso
+
+4. Puedes minimizar la ventana, pero debe quedar abierta
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PASO 4: DESCARGAR RESULTADOS                                           │
+└────────────────────────────────────────────────────────────────────────┘
+
+1. Cuando termine, aparecerá el botón: "📥 Descargar Reporte Excel"
+
+2. Clic en el botón para descargar el reporte
+
+3. El archivo Excel contiene:
+   • Columna "Dominio": De qué sitio es la URL
+   • Columna "URL": La URL procesada
+   • Columna "Estado": Exitosa / Fallida
+   • Columna "Mensaje": Detalle del resultado
+
+
+═══════════════════════════════════════════════════════════════════════════
+  6️⃣  FORMATO DEL EXCEL DETALLADO
+═══════════════════════════════════════════════════════════════════════════
+
+EJEMPLO COMPLETO:
+
+📄 Archivo: mis_urls_indexacion.xlsx
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ PESTAÑA: tucaramesauna.com                                          │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  A                                          B                       │
+│  ────────────────────────────────────────  ──────────────────────  │
+│  https://tucaramesauna.com/sauna-madrid    (vacío o URLs inválidas) │
+│  https://tucaramesauna.com/sauna-bcn                               │
+│  https://tucaramesauna.com/usuarios/juan                           │
+│  https://tucaramesauna.com/chat                                    │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ PESTAÑA: otrodominio.com                                            │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  A                                          B                       │
+│  ────────────────────────────────────────  ──────────────────────  │
+│  https://otrodominio.com/pagina-1          https://otrodominio.com/404│
+│  https://otrodominio.com/pagina-2          https://otrodominio.com/old│
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+⚠️ ERRORES COMUNES A EVITAR:
+
+❌ Poner encabezados en la fila 1:
+   ┌────────┬────────┐
+   │  URL   │ Inválida│  ← NO HACER ESTO
+   ├────────┼────────┤
+   │ https://...     │
+   └────────┴────────┘
+
+❌ Mezclar dominios en la misma pestaña:
+   ┌──────────────────────────────┐
+   │ https://dominio1.com/pagina  │
+   │ https://dominio2.com/otra    │  ← Crear pestañas separadas
+   └──────────────────────────────┘
+
+❌ URLs sin protocolo:
+   ┌──────────────────────────────┐
+   │ www.ejemplo.com/pagina       │  ← Falta https://
+   │ ejemplo.com/otra             │  ← Falta https://
+   └──────────────────────────────┘
+
+✅ Correcto:
+   ┌──────────────────────────────┐
+   │ https://ejemplo.com/pagina   │
+   │ https://ejemplo.com/otra     │
+   └──────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+  7️⃣  INTERPRETACIÓN DE RESULTADOS
+═══════════════════════════════════════════════════════════════════════════
+
+ARCHIVO DE REPORTE DESCARGADO:
+
+┌────────────┬──────────────────────────┬─────────┬───────────────────┐
+│  Dominio   │          URL             │ Estado  │     Mensaje       │
+├────────────┼──────────────────────────┼─────────┼───────────────────┤
+│ ejemplo.com│ https://ejemplo.com/p1   │ Exitosa │ Indexación OK     │
+│ ejemplo.com│ https://ejemplo.com/p2   │ Exitosa │ Indexación OK     │
+│ ejemplo.com│ https://ejemplo.com/p3   │ Fallida │ Error 403: Permiso│
+│ tienda.com │ https://tienda.com/prod  │ Exitosa │ Indexación OK     │
+└────────────┴──────────────────────────┴─────────┴───────────────────┘
+
+INTERPRETACIÓN:
+
+✅ "Exitosa" → La solicitud se envió correctamente a Google
+   • No significa que Google indexará inmediatamente
+   • Google procesará en su propio tiempo (horas a días)
+   • Verifica en Search Console después de 24-48 horas
+
+❌ "Fallida" → Hubo un error al enviar la solicitud
+   • Revisa el mensaje para saber la causa
+   • Corrige el problema y vuelve a intentar
+
+MENSAJES DE ERROR COMUNES:
+
+"Error 403: Permiso denegado"
+  → La cuenta de servicio no está agregada como propietario
+  → Solución: Repite el Paso 3 de la configuración
+
+"Error 429: Límite de cuota excedido"
+  → Has excedido las 200 URLs diarias
+  → Solución: Espera hasta mañana o solicita aumento de cuota
+
+"Error 400: URL inválida"
+  → La URL tiene un formato incorrecto
+  → Solución: Verifica que empiece con https:// o http://
+
+
+═══════════════════════════════════════════════════════════════════════════
+  8️⃣  SOLUCIÓN DE PROBLEMAS
+═══════════════════════════════════════════════════════════════════════════
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: El navegador no se abre automáticamente                      │
+└────────────────────────────────────────────────────────────────────────┘
+SOLUCIÓN:
+  1. Verifica que el script se esté ejecutando (ventana de consola abierta)
+  2. Abre manualmente tu navegador
+  3. Ve a: http://localhost:5000
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: Error "ModuleNotFoundError: No module named 'flask'"         │
+└────────────────────────────────────────────────────────────────────────┘
+SOLUCIÓN:
+  1. Cierra la aplicación
+  2. Abre CMD/Terminal
+  3. Ejecuta: pip install -r requirements_web.txt
+  4. Vuelve a iniciar la aplicación
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: Todas las URLs fallan con "Error 403"                        │
+└────────────────────────────────────────────────────────────────────────┘
+SOLUCIÓN:
+  1. Verifica que agregaste el email de la cuenta de servicio en Search Console
+  2. El permiso debe ser "Propietario" (no Editor ni Lector)
+  3. Espera 10 minutos después de agregar el usuario
+  4. Verifica que el dominio de las URLs esté verificado en Search Console
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: "Error al leer Excel"                                        │
+└────────────────────────────────────────────────────────────────────────┘
+SOLUCIÓN:
+  1. Verifica que el archivo sea .xlsx (no .xls ni .csv)
+  2. Cierra el Excel si está abierto
+  3. Verifica que haya URLs en la Columna A
+  4. Descarga y usa la plantilla de ejemplo
+
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: El proceso se detiene o se congela                           │
+└────────────────────────────────────────────────────────────────────────┘
+SOLUCIÓN:
+  1. Verifica tu conexión a Internet
+  2. Cierra la aplicación (Ctrl+C en la consola)
+  3. Vuelve a iniciarla
+  4. Si persiste, revisa los archivos de log en la carpeta "resultados_web"
+
+
+═══════════════════════════════════════════════════════════════════════════
+  9️⃣  PREGUNTAS FRECUENTES
+═══════════════════════════════════════════════════════════════════════════
+
+P: ¿Cuántas URLs puedo procesar por día?
+R: Google permite 200 URLs por día por defecto. Puedes solicitar aumento
+   de cuota en Google Cloud Console si necesitas más.
+
+P: ¿Cuánto tarda Google en indexar las URLs?
+R: Después de solicitar la indexación, Google puede tardar desde unas
+   horas hasta varios días en procesar y indexar las páginas.
+
+P: ¿Puedo usar esto para cualquier sitio web?
+R: Solo para sitios que tengas verificados en Google Search Console
+   con acceso de Propietario.
+
+P: ¿Necesito dejar la aplicación abierta después de procesar?
+R: No. Una vez que descargues el reporte, puedes cerrar la aplicación.
+
+P: ¿Los resultados se guardan?
+R: Sí, en la carpeta "resultados_web" dentro del directorio de la aplicación.
+
+P: ¿Puedo procesar múltiples dominios a la vez?
+R: Sí, simplemente crea una pestaña diferente en el Excel para cada dominio.
+
+P: ¿Qué hago si se interrumpe el proceso?
+R: Cierra y vuelve a abrir la aplicación. Tendrás que volver a subir
+   los archivos y procesar de nuevo.
+
+P: ¿Es seguro usar esta aplicación?
+R: Sí, todo se ejecuta localmente en tu computadora. Tus credenciales
+   no se envían a ningún servidor externo.
+
+
+═══════════════════════════════════════════════════════════════════════════
+  🔟 SOPORTE TÉCNICO
+═══════════════════════════════════════════════════════════════════════════
+
+RECURSOS OFICIALES:
+
+• Documentación Google Indexing API:
+  https://developers.google.com/search/apis/indexing-api/v3/quickstart
+
+• Google Search Console:
+  https://search.google.com/search-console
+
+• Google Cloud Console:
+  https://console.cloud.google.com/
+
+ARCHIVOS DE LOG:
+
+Si necesitas reportar un problema, los archivos de log se encuentran en:
+  • Carpeta: resultados_web/
+  • Incluye estos archivos al solicitar soporte
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+                        ✅ FIN DEL MANUAL DE USUARIO
+
+                           Versión 1.0 - Diciembre 2025
+
+═══════════════════════════════════════════════════════════════════════════
